@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Niña 💖</title>
+
+<style>
+html, body{
+margin:0;
+padding:0;
+height:100%;
+overflow:hidden;
+font-family:'Arial';
+background: linear-gradient(180deg,#ffd6ec,#e0c3fc,#c2e9fb);
+color:#5a3d5c;
+}
+
+/* Fondo pastel */
+.fondo{
+position:fixed;
+width:100%;
+height:100%;
+z-index:0;
+}
+
+/* Estrellas */
+.star{
+position:absolute;
+color:white;
+animation:flotar 6s linear infinite;
+}
+
+/* Corazones */
+.heart{
+position:absolute;
+color:#ff8fcf;
+animation:flotar 8s linear infinite;
+}
+
+/* Estrellas fugaces */
+.shooting{
+position:absolute;
+color:white;
+animation:shoot 3s linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+@keyframes shoot{
+0%{transform:translate(0,0);opacity:1;}
+100%{transform:translate(300px,-300px);opacity:0;}
+}
+
+.card{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:rgba(255,255,255,0.7);
+padding:25px;
+border-radius:25px;
+width:85%;
+max-width:500px;
+text-align:center;
+z-index:2;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.hidden{display:none;}
+
+button{
+padding:10px 18px;
+margin:8px;
+border:none;
+border-radius:20px;
+background:#ff9ad5;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+button:hover{transform:scale(1.1);}
+
+.no{
+background:#ff6b9a;
+position:relative;
+}
+
+.sol{
+position:absolute;
+top:10%;
+right:10%;
+font-size:40px;
+}
+
+.luna{
+position:absolute;
+top:15%;
+left:10%;
+font-size:35px;
+}
+
+.tierra{
+position:absolute;
+bottom:10%;
+left:15%;
+font-size:40px;
+}
+</style>
+</head>
+<body>
+
+<div class="sol">🌞</div>
+<div class="luna">🌙</div>
+<div class="tierra">🌍</div>
+
+<audio id="musica" loop>
+<source src="AQUI_TU_CANCION.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PRESENTACIÓN -->
+<div class="card" id="inicio">
+<h2>Hola mi niña preciosa 💖</h2>
+<p>
+Te prometí que algún día serías mi novia…  
+y hoy quiero hacer algo especial para ti 🥺✨  
+Porque tú mereces cosas bonitas, hechas con amor.
+</p>
+<button onclick="segunda()">Continuar 💞</button>
+</div>
+
+<!-- DINÁMICA -->
+<div class="card hidden" id="dinamica">
+<h3>Primero una preguntita 🥰</h3>
+<p>¿Qué crees que me enamoró más de ti?</p>
+<button onclick="lindo()">Tus abrazos</button>
+<button onclick="lindo()">Tu sonrisa</button>
+<button onclick="lindo()">Todo tú</button>
+</div>
+
+<!-- PARTE LINDA -->
+<div class="card hidden" id="lindo">
+<h3>La verdad… 💗</h3>
+<p>
+Me enamoraron tus abrazos,  
+esa manera en que me haces sentir segura,  
+tu sonrisa que ilumina mis días,  
+y cómo haces que todo sea más bonito.
+</p>
+<button onclick="descripcion()">Siguiente 🌸</button>
+</div>
+
+<!-- DESCRIPCIÓN -->
+<div class="card hidden" id="descripcion">
+<h3>Déjame decirte algo… 💕</h3>
+<p>
+Eres demasiado linda,  
+no sabes lo mucho que me gustas.  
+Nunca me cansaré de decírtelo.  
+Me encantas tal y como eres,  
+con tu forma de hablar, de reír, de existir.  
+Eres mi lugar favorito.
+</p>
+<button onclick="carta()">Leer carta 💌</button>
+</div>
+
+<!-- CARTA -->
+<div class="card hidden" id="carta">
+<h3>Para ti, con todo mi corazón 💖</h3>
+<p style="max-height:250px; overflow:auto; text-align:left;">
+
+Desde que llegaste a mi vida, todo cambió para bien.  
+No exagero cuando digo que mis días mejoraron desde que te conocí.  
+Cada risa contigo, cada mensaje, cada mirada…  
+ha hecho que mi mundo sea más cálido, más bonito, más lleno de luz.
+
+Estoy muy feliz de tenerte a mi lado.  
+Feliz de que existas, de que coincidamos,  
+de que el universo se haya inclinado 23.5 grados para juntarnos 💫
+
+Prometo nunca dejar de amarte.  
+Prometo cuidarte, respetarte y apoyarte en todo.  
+Prometo abrazarte cuando lo necesites,  
+y quedarme contigo cuando el mundo se sienta pesado.
+
+Cada día que pasa contigo es mejor que el anterior.  
+Cada día me gustas más.  
+Cada día confirmo que eres la persona que quiero elegir.
+
+Gracias por existir.  
+Gracias por hacer mis días más bonitos.  
+Gracias por ser tú.
+
+Y si pudiera elegir mil veces…  
+mil veces te elegiría a ti.
+
+</p>
+<button onclick="final()">Última cosa 💍</button>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="final">
+<h2>Entonces… 💖</h2>
+<p>¿Puedo ser tu novia oficialmente? 🥺💘</p>
+<button onclick="si()">SÍ 💗</button>
+<button class="no" onmouseover="moverNo()">No 😅</button>
+</div>
+
+<div class="card hidden" id="respuesta">
+<h2>Prometo hacerte muy feliz 🥹💞</h2>
+<p>Gracias por inclinar tu mundo hacia el mío 🌍✨</p>
+</div>
+
+<script>
+function segunda(){
+document.getElementById("musica").play();
+document.getElementById("inicio").classList.add("hidden");
+document.getElementById("dinamica").classList.remove("hidden");
+}
+
+function lindo(){
+document.getElementById("dinamica").classList.add("hidden");
+document.getElementById("lindo").classList.remove("hidden");
+}
+
+function descripcion(){
+document.getElementById("lindo").classList.add("hidden");
+document.getElementById("descripcion").classList.remove("hidden");
+}
+
+function carta(){
+document.getElementById("descripcion").classList.add("hidden");
+document.getElementById("carta").classList.remove("hidden");
+}
+
+function final(){
+document.getElementById("carta").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+}
+
+function si(){
+document.getElementById("final").classList.add("hidden");
+document.getElementById("respuesta").classList.remove("hidden");
+}
+
+function moverNo(){
+const btn=document.querySelector(".no");
+btn.style.position="absolute";
+btn.style.left=Math.random()*70+"%";
+btn.style.top=Math.random()*70+"%";
+}
+
+function crear(tipo, simbolos){
+let e=document.createElement("div");
+e.classList.add(tipo);
+e.innerHTML=simbolos[Math.floor(Math.random()*simbolos.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),6000);
+}
+
+setInterval(()=>crear("heart",["💗","💖","💞"]),400);
+setInterval(()=>crear("star",["✨","⭐"]),500);
+setInterval(()=>crear("shooting",["🌠"]),3000);
+</script>
+
+</body>
+</html>
